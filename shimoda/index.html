@@ -599,7 +599,7 @@ footer a{color:rgba(255,255,255,.8)}
 
 <script>
 const GAS_URL = "https://script.google.com/macros/s/AKfycbx1fbjeseTBSxIXWmo5k6VW_LYZG8vwuhUGeWdGFRUCMmtItXiDy803OO6XI3ZI4fRgQQ/exec";
-const MEM = ["1.jpg", "2.jpg", "3.JPG", "4.JPG", "5.jpg", "6.jpg", "7.jpg", "8.jpg", "9.jpg", "10.jpg", "11.JPG", "12.jpg", "13.jpg", "14.JPG", "15.JPG", "16.JPG", "17.jpg", "18.jpg", "19.jpg", "20.jpg", "21.jpg", "22.jpg", "23.jpg", "24.jpg"];
+const MEM = ["1.jpg", "2.jpg", "3.jpg", "4.jpg", "5.jpg", "6.jpg", "7.jpg", "8.jpg", "9.jpg", "10.jpg", "11.jpg", "12.jpg", "13.jpg", "14.jpg", "15.jpg", "16.jpg", "17.jpg", "18.jpg", "19.jpg", "20.jpg", "21.jpg", "22.jpg", "23.jpg", "24.jpg"];
 const ls = {get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
 
 // countdown
@@ -674,7 +674,7 @@ document.querySelectorAll('.chk').forEach(ul => {
 // memories
 (function(){
   const pick = MEM.slice().sort(() => Math.random() - .5).slice(0, 3);
-  document.getElementById('mem').innerHTML = pick.map(f => '<div class="pol"><img src="../images/' + f + '" alt="" loading="lazy"></div>').join('');
+  document.getElementById('mem').innerHTML = pick.map(f => '<div class="pol"><img src="mem/' + f + '" alt="" loading="lazy"></div>').join('');
 })();
 
 // weather (JMA)
