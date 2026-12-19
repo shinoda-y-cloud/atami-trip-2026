@@ -268,6 +268,80 @@ footer a{color:rgba(255,255,255,.8)}
  footer ul{columns:1}
  .sheet{align-items:flex-end}
 }
+
+.howto{display:flex;flex-wrap:wrap;gap:8px 18px;margin:0 0 18px;font-size:13px;font-weight:500}
+.howto span{display:flex;align-items:center;gap:8px}
+.howto b{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;background:var(--navy);color:var(--gold2);font-family:var(--latin);font-style:italic;font-size:13px}
+.presets{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 14px;font-size:13px;color:var(--sub)}
+.preset{font:inherit;font-size:13px;font-weight:700;border:0;background:var(--gold);color:#fff;padding:7px 14px;border-radius:99px;cursor:pointer;min-height:36px}
+.preset:hover{background:#a5824a}
+.filters{margin:0 0 22px}
+.spots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.spot{all:unset;box-sizing:border-box;cursor:pointer;background:var(--card);display:flex;flex-direction:column;box-shadow:0 10px 26px rgba(14,38,51,.08);transition:box-shadow .25s,transform .25s,outline-color .25s;outline:3px solid transparent;outline-offset:-3px;-webkit-tap-highlight-color:transparent}
+.spot:hover{box-shadow:0 16px 36px rgba(14,38,51,.16)}
+.spot:focus-visible{outline-color:var(--navy2)}
+.spot[aria-pressed="true"]{outline-color:var(--red)}
+.spot.dim{display:none}
+.sp-img{position:relative;display:block;aspect-ratio:4/3;overflow:hidden}
+.sp-img img{transition:transform 1s ease}
+.spot:hover .sp-img img{transform:scale(1.05)}
+.sp-heart{position:absolute;right:10px;bottom:10px;width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.92);color:#c9c2b4;display:flex;align-items:center;justify-content:center;font-size:22px;box-shadow:0 4px 12px rgba(0,0,0,.25);transition:transform .2s,background .2s,color .2s}
+.spot[aria-pressed="true"] .sp-heart{background:var(--red);color:#fff;transform:scale(1.1)}
+.sp-pick,.sp-lunch{position:absolute;left:10px;top:10px;font-size:10px;font-weight:700;letter-spacing:.12em;padding:3px 9px;background:var(--red);color:#fff}
+.sp-lunch{background:var(--navy);color:var(--gold2)}
+.sp-pick+.sp-lunch{top:36px}
+.sp-body{display:flex;flex-direction:column;padding:12px 14px 14px;flex:1}
+.sp-area{font-size:10px;letter-spacing:.22em;color:var(--gold);font-weight:700}
+.sp-name{font-family:var(--disp);font-weight:800;font-size:17px;line-height:1.45;margin:2px 0 4px}
+.sp-desc{font-size:12.5px;color:#4a4740;line-height:1.75;flex:1}
+.sp-meta{display:flex;flex-wrap:wrap;gap:4px 10px;margin-top:8px;font-size:11px;color:var(--sub);border-top:1px dashed var(--line);padding-top:7px}
+.routebar{position:sticky;bottom:0;z-index:20;margin:26px -22px 0;padding:12px 22px calc(12px + env(safe-area-inset-bottom));background:rgba(14,38,51,.96);color:#fff;display:flex;align-items:center;gap:12px;flex-wrap:wrap;backdrop-filter:blur(6px)}
+.rb-l{display:flex;align-items:baseline;gap:6px;margin-right:auto}
+.rb-l b{font-family:var(--latin);font-size:30px;line-height:1;color:var(--gold2)}
+.rb-l span{font-size:12px}
+.rb-start{font-size:11px;letter-spacing:.1em;display:flex;align-items:center;gap:6px;color:var(--gold2)}
+.rb-start select{font:inherit;font-size:15px;padding:6px 8px;background:#fff;color:var(--ink);border:0;border-radius:4px;min-height:36px}
+.rb-clear{font:inherit;font-size:12px;background:transparent;color:#fff;border:1px solid rgba(255,255,255,.4);padding:8px 12px;cursor:pointer;min-height:40px}
+.rb-go{font:inherit;font-weight:700;font-size:15px;letter-spacing:.1em;background:var(--red);color:#fff;border:0;padding:12px 22px;cursor:pointer;min-height:44px}
+.result{margin-top:30px;background:var(--card);box-shadow:0 18px 44px rgba(14,38,51,.14);padding:30px 32px;position:relative}
+.result::before{content:"";position:absolute;left:32px;top:0;width:60px;height:3px;background:var(--gold)}
+.res-head h3{font-family:var(--disp);font-weight:800;font-size:clamp(1.4rem,4vw,1.9rem);margin:0 0 6px;line-height:1.4}
+.res-sum{font-size:14px;color:var(--sub);margin:0 0 16px}
+.res-list{list-style:none;margin:0;padding:0;position:relative}
+.res-list::before{content:"";position:absolute;left:69px;top:10px;bottom:10px;width:1px;background:var(--line)}
+.res-list li{display:grid;grid-template-columns:56px 1fr;gap:28px;align-items:start;position:relative}
+.res-list li.stopi{padding:10px 0}
+.res-list li.stopi::before{content:"";position:absolute;left:64px;top:18px;width:11px;height:11px;border-radius:50%;background:var(--card);border:2px solid var(--gold)}
+.res-list li.home::before{background:var(--navy);border-color:var(--navy)}
+.res-list li.lunchi::before{background:var(--red);border-color:var(--red)}
+.res-list .rt{font-family:var(--latin);font-style:italic;font-weight:700;font-size:19px;color:var(--gold);text-align:right;line-height:1.5}
+.res-list .rn{font-family:var(--disp);font-weight:800;font-size:17px;line-height:1.5}
+.res-list .rs{display:block;font-family:'Noto Sans JP';font-weight:400;font-size:12px;color:var(--sub)}
+.res-list li.drive{font-size:12px;color:var(--sub);padding:0}
+.res-list li.drive span:last-child{padding:2px 0}
+.res-warn{background:#fbe9d6;color:#7a3f0e;padding:12px 16px;font-size:13px;margin:16px 0 0}
+.res-ok{color:#2f6b3a}
+.res-extra{background:#e8f0e6;color:#2f5a33;padding:12px 16px;font-size:13px;margin:16px 0 0}
+.res-btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px;align-items:stretch}
+.res-btns .choose{margin:0;padding:14px 26px}
+.res-note{font-size:11px;color:var(--sub);margin:14px 0 0}
+#day2 .decided{margin-top:20px}
+@media (max-width:900px){.spots{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}
+@media (max-width:760px){
+ .sp-name{font-size:15px}
+ .sp-desc{display:none}
+ .sp-heart{width:38px;height:38px;font-size:18px}
+ .sp-body{padding:10px 11px 11px}
+ .routebar{margin:22px -22px 0;gap:8px 10px}
+ .rb-start{order:3}
+ .rb-clear{order:4}
+ .rb-go{order:2;padding:11px 16px}
+ .result{padding:26px 18px;margin-left:-6px;margin-right:-6px}
+ .res-list::before{left:57px}
+ .res-list li{grid-template-columns:46px 1fr;gap:24px}
+ .res-list li.stopi::before{left:52px}
+ .res-list .rt{font-size:16px}
+}
 </style>
 </head>
 <body>
@@ -309,8 +383,8 @@ footer a{color:rgba(255,255,255,.8)}
 </div>
 
 <nav class="toc">
-  <a href="#day1" class="rv"><img class="" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5b/Mt._Fuji_from_Suruga_Bay_in_winter.jpg/500px-Mt._Fuji_from_Suruga_Bay_in_winter.jpg" alt="" loading="lazy" decoding="async"><span class="tx"><span class="n">01</span><span class="d">1.1 FRI ／ 元日</span><span class="t">天城を越えて、港の宿へ</span></span></a>
-  <a href="#day2" class="rv"><img class="" src="https://upload.wikimedia.org/wikipedia/commons/3/3b/Tmkz01.jpg" alt="" loading="lazy" decoding="async"><span class="tx"><span class="n">02</span><span class="d">1.2 SAT</span><span class="t">えらべる8つの旅</span></span></a>
+  <a href="#day1" class="rv"><img class="" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/8/87/Joren_Falls_01.jpg/500px-Joren_Falls_01.jpg" alt="" loading="lazy" decoding="async"><span class="tx"><span class="n">01</span><span class="d">1.1 FRI ／ 元日</span><span class="t">天城を越えて、港の宿へ</span></span></a>
+  <a href="#day2" class="rv"><img class="" src="https://upload.wikimedia.org/wikipedia/commons/3/3b/Tmkz01.jpg" alt="" loading="lazy" decoding="async"><span class="tx"><span class="n">02</span><span class="d">1.2 SAT</span><span class="t">行きたい場所をえらぶ</span></span></a>
   <a href="#day3" class="rv"><img class="" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cf/J%C5%8Dgasaki_-Kadowaki_Bridge_01.jpg/500px-J%C5%8Dgasaki_-Kadowaki_Bridge_01.jpg" alt="" loading="lazy" decoding="async"><span class="tx"><span class="n">03</span><span class="d">1.3 SUN</span><span class="t">寄り道しながら帰る</span></span></a>
 </nav>
 
@@ -348,116 +422,112 @@ footer a{color:rgba(255,255,255,.8)}
 </div>
 
 <section id="day1">
-  <div class="opener"><img class="" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f3/Kawazu_loop_bridge.jpg/1920px-Kawazu_loop_bridge.jpg" alt="" loading="lazy" decoding="async"><div class="op-in wrap"><p class="op-k"><span>DAY</span>One</p><span class="op-num">01</span><p class="op-date">1.1 FRI ／ 元日</p><h2>天城を越えて、<br>港の宿へ。</h2><p class="op-lead">朝はゆっくり出発。富士山を眺めて、修善寺で初詣。天城の山を越えたら、15時前に港の宿へ。夜は温泉と金目鯛で、のんびり過ごす一日目。</p></div></div>
+  <div class="opener"><img class="" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f3/Kawazu_loop_bridge.jpg/1920px-Kawazu_loop_bridge.jpg" alt="" loading="lazy" decoding="async"><div class="op-in wrap"><p class="op-k"><span>DAY</span>One</p><span class="op-num">01</span><p class="op-date">1.1 FRI ／ 元日</p><h2>天城を越えて、<br>港の宿へ。</h2><p class="op-lead">朝は7:30に出発。修善寺で初詣とおそば。天城の山を越えて、14:30に港の宿へ。夜は温泉と金目鯛で、のんびり過ごす一日目。</p></div></div>
   <div class="wrap">
-    <ol class="tl"><li class="stop rv"><div class="time">07:00</div><div class="sbody"><h4>タイムズカーを受け取って出発</h4><p>車は1/1 7:00から予約済み。荷物を積んで7:30ごろ出発。首都高から東名へ。沼津ICで降りて伊豆縦貫道を南へ。元日の朝は伊豆縦貫道が初日の出帰りの車で混むことがあるので、時間に余裕をもって。</p></div></li><li class="stop rv photo"><div class="time">09:30</div><div class="sbody"><h4>伊豆パノラマパーク</h4><p>ロープウェイで標高452mの葛城山の山頂へ。富士山と駿河湾を一度に見渡せる展望テラス。山頂には富士山を眺めながら入れる足湯も。元日は早朝から初日の出の特別運行があるので、朝いちばんは混み合います。</p><a class="maplink" href="https://www.google.com/maps/search/?api=1&query=%E4%BC%8A%E8%B1%86%E3%83%91%E3%83%8E%E3%83%A9%E3%83%9E%E3%83%91%E3%83%BC%E3%82%AF" target="_blank" rel="noopener">MAP</a><div class="duo"><figure class="frame"><img class="" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5b/Mt._Fuji_from_Suruga_Bay_in_winter.jpg/960px-Mt._Fuji_from_Suruga_Bay_in_winter.jpg" alt="伊豆パノラマパーク" loading="lazy" decoding="async"></figure><figure class="frame sm"><img class="" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bb/Santyo-ashiyu.jpg/960px-Santyo-ashiyu.jpg" alt="伊豆パノラマパーク" loading="lazy" decoding="async"></figure></div></div></li><li class="stop rv photo"><div class="time">11:30</div><div class="sbody"><h4>修善寺温泉で初詣とおそば <span class="tag tag-check">要確認</span></h4><p>修禅寺にお参りして、竹林の小径をのんびり。お昼は修善寺名物のおそば。人気店の禅風亭なゝ番は1月1日がお休みなので、開いているお店を前日までに確認しておきます。</p><a class="maplink" href="https://www.google.com/maps/search/?api=1&query=%E4%BF%AE%E7%A6%85%E5%AF%BA" target="_blank" rel="noopener">MAP</a><div class="duo"><figure class="frame"><img class="" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/1/14/Shuzenji_Onsen_05.jpg/960px-Shuzenji_Onsen_05.jpg" alt="修善寺温泉で初詣とおそば" loading="lazy" decoding="async"></figure><figure class="frame sm"><img class="" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bc/181124_Shuzenji_Izu_Shizuoka_pref_Japan03s3.jpg/960px-181124_Shuzenji_Izu_Shizuoka_pref_Japan03s3.jpg" alt="修善寺温泉で初詣とおそば" loading="lazy" decoding="async"></figure></div></div></li><li class="stop rv photo"><div class="time">13:30</div><div class="sbody"><h4>天城越え・浄蓮の滝</h4><p>天城の山道を越える途中で、伊豆を代表する名瀑に立ち寄り。駐車場から滝つぼまでは階段で下ります。</p><a class="maplink" href="https://www.google.com/maps/search/?api=1&query=%E6%B5%84%E8%93%AE%E3%81%AE%E6%BB%9D" target="_blank" rel="noopener">MAP</a><figure class="frame"><img class="" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/8/87/Joren_Falls_01.jpg/1280px-Joren_Falls_01.jpg" alt="天城越え・浄蓮の滝" loading="lazy" decoding="async"></figure></div></li><li class="stop rv"><div class="time">14:15</div><div class="sbody"><h4>河津七滝ループ橋</h4><p>山を一気に下る、二重のらせん橋。車に乗ったまま楽しむ名物ドライブ。</p></div></li><li class="stop rv hl"><div class="time">14:50</div><div class="sbody"><h4>ホテル山田屋に到着</h4><p>チェックインは15:00から（駐車場は14:30から使えます）。普通車は坂の上の駐車場へ。着いたらまず貸切風呂を予約。</p></div></li><li class="stop rv"><div class="time">16:50</div><div class="sbody"><h4>港に沈む夕日</h4><p>部屋や露天風呂から、下田港の夕焼けを。日の入りは16時50分ごろ。</p></div></li><li class="stop rv photo"><div class="time">18:00</div><div class="sbody"><h4>夕食：下田の海の幸 <span class="tag tag-check">要確認</span></h4><p>下田港で揚がった魚を使った料理長の献立。名物は金目鯛の煮付けとお造り。夕食の時間はチェックインのときに確認します。</p><figure class="frame"><img class="" src="https://upload.wikimedia.org/wikipedia/commons/1/15/%E9%87%91%E7%9B%AE%E9%AF%9B%E7%85%AE%E4%BB%98%EF%BC%88%E7%9B%B8%E6%B5%9C%E4%BA%AD%E3%83%BB%E5%8D%83%E8%91%89%E7%9C%8C%E9%A4%A8%E5%B1%B1%E5%B8%82%EF%BC%8920250223-P1064497.jpg" alt="夕食：下田の海の幸" loading="lazy" decoding="async"><figcaption>写真はイメージ（金目鯛の煮付け）</figcaption></figure></div></li><li class="stop rv"><div class="time">夜</div><div class="sbody"><h4>貸切風呂と港の夜景</h4><p>貸切風呂は24時まで。玄関は0時に閉まるので、夜の外出はそれまでに。</p></div></li></ol>
-    <p class="center"><a class="btn" href="https://www.google.com/maps/dir/?api=1&travelmode=driving&destination=%E3%83%9B%E3%83%86%E3%83%AB%E5%B1%B1%E7%94%B0%E5%B1%8B%20%E4%B8%8B%E7%94%B0%E5%B8%82%E6%9F%BF%E5%B4%8E&waypoints=%E4%BC%8A%E8%B1%86%E3%83%91%E3%83%8E%E3%83%A9%E3%83%9E%E3%83%91%E3%83%BC%E3%82%AF%7C%E4%BF%AE%E7%A6%85%E5%AF%BA%7C%E6%B5%84%E8%93%AE%E3%81%AE%E6%BB%9D" target="_blank" rel="noopener">1日目のルートを地図で見る</a></p>
+    <ol class="tl"><li class="stop rv"><div class="time">07:00</div><div class="sbody"><h4>タイムズカーを受け取って出発</h4><p>車は1/1 7:00から予約済み。荷物を積んで7:30ごろ出発。首都高から東名へ、沼津ICで降りて伊豆縦貫道を南へ。元日の朝は伊豆縦貫道が初日の出帰りの車で混むことがあるので、時間に余裕をもって。</p></div></li><li class="stop rv photo"><div class="time">09:45</div><div class="sbody"><h4>修善寺温泉で初詣</h4><p>修禅寺にお参りして、竹林の小径から独鈷の湯へ、川沿いをのんびり散歩。</p><a class="maplink" href="https://www.google.com/maps/search/?api=1&query=%E4%BF%AE%E7%A6%85%E5%AF%BA" target="_blank" rel="noopener">MAP</a><div class="duo"><figure class="frame"><img class="" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/1/14/Shuzenji_Onsen_05.jpg/960px-Shuzenji_Onsen_05.jpg" alt="修善寺温泉で初詣" loading="lazy" decoding="async"></figure><figure class="frame sm"><img class="" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bc/181124_Shuzenji_Izu_Shizuoka_pref_Japan03s3.jpg/960px-181124_Shuzenji_Izu_Shizuoka_pref_Japan03s3.jpg" alt="修善寺温泉で初詣" loading="lazy" decoding="async"></figure></div></div></li><li class="stop rv"><div class="time">11:15</div><div class="sbody"><h4>修善寺でおそばのお昼 <span class="tag tag-check">要確認</span></h4><p>修善寺名物のおそばでお昼。人気店の禅風亭なゝ番は1月1日がお休みなので、開いているお店を前日までに確認しておきます。</p></div></li><li class="stop rv photo"><div class="time">12:55</div><div class="sbody"><h4>天城越え・浄蓮の滝</h4><p>天城の山道を越える途中で、伊豆を代表する名瀑に立ち寄り。駐車場から滝つぼまでは階段で下ります。</p><a class="maplink" href="https://www.google.com/maps/search/?api=1&query=%E6%B5%84%E8%93%AE%E3%81%AE%E6%BB%9D" target="_blank" rel="noopener">MAP</a><figure class="frame"><img class="" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/8/87/Joren_Falls_01.jpg/1280px-Joren_Falls_01.jpg" alt="天城越え・浄蓮の滝" loading="lazy" decoding="async"></figure></div></li><li class="stop rv"><div class="time">13:45</div><div class="sbody"><h4>河津七滝ループ橋</h4><p>山を一気に下る、二重のらせん橋。車に乗ったまま楽しむ名物ドライブ。</p></div></li><li class="stop rv hl"><div class="time">14:30</div><div class="sbody"><h4>ホテル山田屋の駐車場に到着</h4><p>駐車場は14:30から使えます（普通車は坂の上の駐車場）。チェックインは15:00から。早めに着いて、1階のラウンジで港を眺めながら受付を待ちます。受付が済んだら、まず貸切風呂を予約。</p></div></li><li class="stop rv"><div class="time">16:50</div><div class="sbody"><h4>港に沈む夕日</h4><p>部屋や露天風呂から、下田港の夕焼けを。日の入りは16時50分ごろ。</p></div></li><li class="stop rv photo"><div class="time">18:00</div><div class="sbody"><h4>夕食：下田の海の幸 <span class="tag tag-check">要確認</span></h4><p>下田港で揚がった魚を使った料理長の献立。名物は金目鯛の煮付けとお造り。夕食の時間はチェックインのときに確認します。</p><figure class="frame"><img class="" src="https://upload.wikimedia.org/wikipedia/commons/1/15/%E9%87%91%E7%9B%AE%E9%AF%9B%E7%85%AE%E4%BB%98%EF%BC%88%E7%9B%B8%E6%B5%9C%E4%BA%AD%E3%83%BB%E5%8D%83%E8%91%89%E7%9C%8C%E9%A4%A8%E5%B1%B1%E5%B8%82%EF%BC%8920250223-P1064497.jpg" alt="夕食：下田の海の幸" loading="lazy" decoding="async"><figcaption>写真はイメージ（金目鯛の煮付け）</figcaption></figure></div></li><li class="stop rv"><div class="time">夜</div><div class="sbody"><h4>貸切風呂と港の夜景</h4><p>貸切風呂は24時まで。玄関は0時に閉まるので、夜の外出はそれまでに。</p></div></li></ol>
+    <p class="center"><a class="btn" href="https://www.google.com/maps/dir/?api=1&travelmode=driving&destination=%E3%83%9B%E3%83%86%E3%83%AB%E5%B1%B1%E7%94%B0%E5%B1%8B%20%E4%B8%8B%E7%94%B0%E5%B8%82%E6%9F%BF%E5%B4%8E&waypoints=%E4%BF%AE%E7%A6%85%E5%AF%BA%7C%E6%B5%84%E8%93%AE%E3%81%AE%E6%BB%9D" target="_blank" rel="noopener">1日目のルートを地図で見る</a></p>
   </div>
 </section>
 
 <section id="day2">
-  <div class="opener"><img class="" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3c/Aloe_%5E_narcissus_%5E_Sea_-_panoramio.jpg/1920px-Aloe_%5E_narcissus_%5E_Sea_-_panoramio.jpg" alt="" loading="lazy" decoding="async"><div class="op-in wrap"><p class="op-k"><span>DAY</span>Two</p><span class="op-num">02</span><p class="op-date">1.2 SAT</p><h2>今日は、<br>どの旅にする？</h2><p class="op-lead">二日目はまるごと自由時間。気になる旅をひとつ選んで「この旅にする」を押してね。夕方には宿に戻って、また温泉と夕食。</p></div></div>
+  <div class="opener"><img class="" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3c/Aloe_%5E_narcissus_%5E_Sea_-_panoramio.jpg/1920px-Aloe_%5E_narcissus_%5E_Sea_-_panoramio.jpg" alt="" loading="lazy" decoding="async"><div class="op-in wrap"><p class="op-k"><span>DAY</span>Two</p><span class="op-num">02</span><p class="op-date">1.2 SAT</p><h2>行きたい場所を、<br>えらぶだけ。</h2><p class="op-lead">二日目はまるごと自由時間。行きたい場所に♥を付けて「ルートを作る」を押すと、いちばん無駄のない回り方と時刻表が出ます。夕食（18:00ごろ）の前に宿へ戻る計算です。</p></div></div>
   <div class="wrap">
-    <div class="plans-head"><h3>8 Journeys<small>えらべる8つの旅</small></h3>
-      <div class="filters" id="filters">
-        <button class="on" data-f="all">すべて</button>
-        <button data-f="near">近場でゆったり</button>
-        <button data-f="view">絶景</button>
-        <button data-f="ride">乗り物・体験</button>
-        <button data-f="rain">雨でもOK</button>
-        <button data-f="far">ちょっと遠出</button>
-      </div>
+    <div class="plans-head"><h3>Pick your spots<small>下田のまわり 19か所から、行きたい場所に♥</small></h3></div>
+    <div class="howto rv"><span><b>1</b>行きたい場所に♥</span><span><b>2</b>「ルートを作る」</span><span><b>3</b>回る順番と時刻が出る</span><span><b>4</b>「このルートに決定」</span></div>
+    <div class="presets"><span>迷ったら：</span><button type="button" class="preset" data-ids="benten,tsume,ebisu,kinmetei,perry">近場でゆったり</button><button type="button" class="preset" data-ids="shrine,ryugu,tokuzo,ropeway">初詣と絶景</button><button type="button" class="preset" data-ids="kurofune,michinoeki,aqua,perry">港をまるごと</button><button type="button" class="preset" data-ids="irozaki,iroboat,okada,yumi">南伊豆へ</button></div>
+    <div class="filters" id="filters"><button class="on" data-f="all">すべて</button><button class="" data-f="near">宿の近く</button><button class="" data-f="view">景色・自然</button><button class="" data-f="ride">乗り物・体験</button><button class="" data-f="town">街歩き</button><button class="" data-f="food">グルメ・おみやげ</button><button class="" data-f="far">ちょっと遠出</button></div>
+    <div class="spots" id="spots"><button type="button" class="spot rv" data-id="benten" data-cats="view near" aria-pressed="false">
+  <span class="sp-img"><img class="" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/8/85/Bentenjima_20121010_a.jpg/500px-Bentenjima_20121010_a.jpg" alt="" loading="lazy" decoding="async"><span class="sp-heart" aria-hidden="true">♥</span></span>
+  <span class="sp-body"><span class="sp-area">柿崎 ／ 宿のすぐそば</span><span class="sp-name">弁天島</span><span class="sp-desc">宿から歩いてすぐの小さな島。吉田松陰が黒船に乗り込もうとした場所として知られます。朝の散歩にも。</span>
+  <span class="sp-meta"><span>滞在 約30分</span><span>宿から車 約7分</span></span></span>
+</button><button type="button" class="spot rv" data-id="tsume" data-cats="view near" aria-pressed="false">
+  <span class="sp-img"><img class="" src="https://upload.wikimedia.org/wikipedia/commons/3/3b/Tmkz01.jpg" alt="" loading="lazy" decoding="async"><span class="sp-heart" aria-hidden="true">♥</span><span class="sp-pick">おすすめ</span></span>
+  <span class="sp-body"><span class="sp-area">須崎</span><span class="sp-name">爪木崎の水仙と灯台</span><span class="sp-desc">12/20〜1/31は水仙まつり。約300万本の野水仙と白い灯台。遊歩道は1周約20分。駐車場は1日500円。</span>
+  <span class="sp-meta"><span>滞在 約60分</span><span>宿から車 約13分</span><span>8:00〜16:30受付</span></span></span>
+</button><button type="button" class="spot rv" data-id="ebisu" data-cats="view near" aria-pressed="false">
+  <span class="sp-img"><img class="" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/Ebisujima_20121010_a.jpg/500px-Ebisujima_20121010_a.jpg" alt="" loading="lazy" decoding="async"><span class="sp-heart" aria-hidden="true">♥</span></span>
+  <span class="sp-body"><span class="sp-area">須崎</span><span class="sp-name">恵比須島</span><span class="sp-desc">橋を渡って一周できる小さな島。白い地層の縞模様と、海の青さがきれい。</span>
+  <span class="sp-meta"><span>滞在 約40分</span><span>宿から車 約12分</span></span></span>
+</button><button type="button" class="spot rv" data-id="shrine" data-cats="view near shrine" aria-pressed="false">
+  <span class="sp-img"><img class="" src="https://upload.wikimedia.org/wikipedia/commons/c/ce/Shirahama_Shrine_%E7%99%BD%E6%B5%9C%E7%A5%9E%E7%A4%BE_%E4%B8%8B%E7%94%B0%E5%B8%82.jpg" alt="" loading="lazy" decoding="async"><span class="sp-heart" aria-hidden="true">♥</span><span class="sp-pick">おすすめ</span></span>
+  <span class="sp-body"><span class="sp-area">白浜</span><span class="sp-name">白濱神社と白浜大浜</span><span class="sp-desc">伊豆最古の神社で、縁結び・夫婦円満のご利益。海辺の岩の上に朱色の鳥居。目の前は白い砂浜。</span>
+  <span class="sp-meta"><span>滞在 約50分</span><span>宿から車 約16分</span></span></span>
+</button><button type="button" class="spot rv" data-id="ryugu" data-cats="view" aria-pressed="false">
+  <span class="sp-img"><img class="" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ac/Ryugu-Kutsu_Cape_from_periphery.jpg/500px-Ryugu-Kutsu_Cape_from_periphery.jpg" alt="" loading="lazy" decoding="async"><span class="sp-heart" aria-hidden="true">♥</span></span>
+  <span class="sp-body"><span class="sp-area">田牛</span><span class="sp-name">龍宮窟</span><span class="sp-desc">天井がぽっかり開いた海の洞窟。上の遊歩道から見下ろすと、穴がハートの形に見えます。</span>
+  <span class="sp-meta"><span>滞在 約30分</span><span>宿から車 約23分</span></span></span>
+</button><button type="button" class="spot rv" data-id="ropeway" data-cats="view ride near" aria-pressed="false">
+  <span class="sp-img"><img class="" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/Shimoda_ropeway_entering_gondola_2023_2_27.jpg/500px-Shimoda_ropeway_entering_gondola_2023_2_27.jpg" alt="" loading="lazy" decoding="async"><span class="sp-heart" aria-hidden="true">♥</span></span>
+  <span class="sp-body"><span class="sp-area">下田駅前</span><span class="sp-name">下田ロープウェイ（寝姿山）</span><span class="sp-desc">約3分半で山頂へ。下田港と伊豆七島を見渡せて、縁結びの愛染堂も。</span>
+  <span class="sp-meta"><span>滞在 約60分</span><span>宿から車 約10分</span><span>9:00〜16:00受付</span></span></span>
+</button><button type="button" class="spot rv" data-id="perry" data-cats="town near" aria-pressed="false">
+  <span class="sp-img"><img class="" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/9/95/Old_Street_of_Shimoda_town_-_panoramio.jpg/500px-Old_Street_of_Shimoda_town_-_panoramio.jpg" alt="" loading="lazy" decoding="async"><span class="sp-heart" aria-hidden="true">♥</span></span>
+  <span class="sp-body"><span class="sp-area">下田市街</span><span class="sp-name">ペリーロードと了仙寺</span><span class="sp-desc">柳と石畳の小道。古い石造りの建物のカフェや雑貨屋さんをのぞきながら散歩。</span>
+  <span class="sp-meta"><span>滞在 約60分</span><span>宿から車 約13分</span></span></span>
+</button><button type="button" class="spot rv" data-id="aqua" data-cats="ride near rain" aria-pressed="false">
+  <span class="sp-img"><img class="" src="https://upload.wikimedia.org/wikipedia/commons/f/f9/Shimoda-Kaichu-Suizokukan.JPG" alt="" loading="lazy" decoding="async"><span class="sp-heart" aria-hidden="true">♥</span></span>
+  <span class="sp-body"><span class="sp-area">下田港</span><span class="sp-name">下田海中水族館</span><span class="sp-desc">自然の入り江を使った水族館。イルカやアシカのショー、ふれあい体験も。雨でもOK。</span>
+  <span class="sp-meta"><span>滞在 約120分</span><span>宿から車 約14分</span><span>9:30〜15:30受付</span></span></span>
+</button><button type="button" class="spot rv" data-id="kurofune" data-cats="ride near" aria-pressed="false">
+  <span class="sp-img"><img class="" src="https://upload.wikimedia.org/wikipedia/commons/9/9c/Black_ship_%E9%BB%92%E8%88%B9_%282624500259%29.jpg" alt="" loading="lazy" decoding="async"><span class="sp-heart" aria-hidden="true">♥</span></span>
+  <span class="sp-body"><span class="sp-area">下田港</span><span class="sp-name">黒船サスケハナ（港めぐり）</span><span class="sp-desc">黒船を模した遊覧船で港をひと回り（約20分）。冬はカモメにエサやりも。</span>
+  <span class="sp-meta"><span>滞在 約40分</span><span>宿から車 約9分</span><span>9:10〜15:10受付</span></span></span>
+</button><button type="button" class="spot rv" data-id="michinoeki" data-cats="food near rain" aria-pressed="false">
+  <span class="sp-img"><img class="" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6b/Michinoeki_Kaikoku_Shimoda_Minato_20190724.jpg/500px-Michinoeki_Kaikoku_Shimoda_Minato_20190724.jpg" alt="" loading="lazy" decoding="async"><span class="sp-heart" aria-hidden="true">♥</span><span class="sp-lunch">お昼OK</span></span>
+  <span class="sp-body"><span class="sp-area">下田港</span><span class="sp-name">道の駅 開国下田みなと</span><span class="sp-desc">干物や地元のおみやげがそろう港の道の駅。食事処もあり、お昼にも使えます。</span>
+  <span class="sp-meta"><span>滞在 約40分</span><span>宿から車 約9分</span><span>9:00〜16:30受付</span></span></span>
+</button><button type="button" class="spot rv" data-id="kinmetei" data-cats="food near" aria-pressed="false">
+  <span class="sp-img"><img class="" src="https://upload.wikimedia.org/wikipedia/commons/1/15/%E9%87%91%E7%9B%AE%E9%AF%9B%E7%85%AE%E4%BB%98%EF%BC%88%E7%9B%B8%E6%B5%9C%E4%BA%AD%E3%83%BB%E5%8D%83%E8%91%89%E7%9C%8C%E9%A4%A8%E5%B1%B1%E5%B8%82%EF%BC%8920250223-P1064497.jpg" alt="" loading="lazy" decoding="async"><span class="sp-heart" aria-hidden="true">♥</span><span class="sp-pick">おすすめ</span><span class="sp-lunch">お昼OK</span></span>
+  <span class="sp-body"><span class="sp-area">下田港</span><span class="sp-name">市場の食堂 金目亭</span><span class="sp-desc">港の市場の食堂。金目三色丼や金目鯛の姿煮定食が名物（火曜休み）。</span>
+  <span class="sp-meta"><span>滞在 約60分</span><span>宿から車 約9分</span><span>11:00〜14:00受付</span></span></span>
+</button><button type="button" class="spot rv" data-id="tokuzo" data-cats="food near" aria-pressed="false">
+  <span class="sp-img"><img class="" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2d/%E9%87%91%E7%9B%AE%E9%AF%9B%E3%81%AE%E5%A1%A9%E7%84%BC%E3%81%8D%E5%BC%81%E5%BD%93%EF%BC%88%E4%BC%8A%E8%B1%86%E6%80%A5%E4%B8%8B%E7%94%B0%E9%A7%85%EF%BC%89.jpg/500px-%E9%87%91%E7%9B%AE%E9%AF%9B%E3%81%AE%E5%A1%A9%E7%84%BC%E3%81%8D%E5%BC%81%E5%BD%93%EF%BC%88%E4%BC%8A%E8%B1%86%E6%80%A5%E4%B8%8B%E7%94%B0%E9%A7%85%EF%BC%89.jpg" alt="" loading="lazy" decoding="async"><span class="sp-heart" aria-hidden="true">♥</span><span class="sp-lunch">お昼OK</span></span>
+  <span class="sp-body"><span class="sp-area">下田駅近く</span><span class="sp-name">徳造丸 下田店</span><span class="sp-desc">金目鯛料理の老舗。金目鯛の煮付けや丼でお昼。（写真はイメージ）</span>
+  <span class="sp-meta"><span>滞在 約60分</span><span>宿から車 約11分</span><span>11:00〜14:00受付</span></span></span>
+</button><button type="button" class="spot rv" data-id="irozaki" data-cats="view far" aria-pressed="false">
+  <span class="sp-img"><img class="" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/2/28/Irozaki_20210131-1.jpg/500px-Irozaki_20210131-1.jpg" alt="" loading="lazy" decoding="async"><span class="sp-heart" aria-hidden="true">♥</span></span>
+  <span class="sp-body"><span class="sp-area">南伊豆</span><span class="sp-name">石廊崎と石室神社</span><span class="sp-desc">伊豆半島の最南端。断崖にへばりつくように建つ石室神社と灯台。</span>
+  <span class="sp-meta"><span>滞在 約75分</span><span>宿から車 約47分</span></span></span>
+</button><button type="button" class="spot rv" data-id="iroboat" data-cats="ride far" aria-pressed="false">
+  <span class="sp-img"><img class="" src="https://upload.wikimedia.org/wikipedia/commons/9/9f/Irozaki-Cruise-2.jpg" alt="" loading="lazy" decoding="async"><span class="sp-heart" aria-hidden="true">♥</span></span>
+  <span class="sp-body"><span class="sp-area">南伊豆</span><span class="sp-name">石廊崎 岬めぐり遊覧船</span><span class="sp-desc">海から断崖を見上げる約25分のクルーズ。</span>
+  <span class="sp-meta"><span>滞在 約40分</span><span>宿から車 約44分</span><span>9:30〜15:00受付</span></span></span>
+</button><button type="button" class="spot rv" data-id="okada" data-cats="food far" aria-pressed="false">
+  <span class="sp-img"><img class="" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/7/72/Yumigahama_Minamiizu_Shizuoka_Japan.jpg/500px-Yumigahama_Minamiizu_Shizuoka_Japan.jpg" alt="" loading="lazy" decoding="async"><span class="sp-heart" aria-hidden="true">♥</span><span class="sp-lunch">お昼OK</span></span>
+  <span class="sp-body"><span class="sp-area">南伊豆・湊</span><span class="sp-name">おか田（伊勢エビのわだつみ鍋）</span><span class="sp-desc">伊勢エビを丸ごと使った「わだつみ鍋」が名物。弓ヶ浜のすぐ近く。（写真は弓ヶ浜）</span>
+  <span class="sp-meta"><span>滞在 約60分</span><span>宿から車 約27分</span><span>11:00〜14:00受付</span></span></span>
+</button><button type="button" class="spot rv" data-id="yumi" data-cats="view far" aria-pressed="false">
+  <span class="sp-img"><img class="" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/7/72/Yumigahama_Minamiizu_Shizuoka_Japan.jpg/500px-Yumigahama_Minamiizu_Shizuoka_Japan.jpg" alt="" loading="lazy" decoding="async"><span class="sp-heart" aria-hidden="true">♥</span></span>
+  <span class="sp-body"><span class="sp-area">南伊豆</span><span class="sp-name">弓ヶ浜</span><span class="sp-desc">ゆるやかな弓なりの白い砂浜と松林。のんびり歩くだけで気持ちいい。</span>
+  <span class="sp-meta"><span>滞在 約30分</span><span>宿から車 約31分</span></span></span>
+</button><button type="button" class="spot rv" data-id="nanadaru" data-cats="view far" aria-pressed="false">
+  <span class="sp-img"><img class="" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4c/Kamadaru_Fall_in_Kawazu_Seven_Falls.jpg/500px-Kamadaru_Fall_in_Kawazu_Seven_Falls.jpg" alt="" loading="lazy" decoding="async"><span class="sp-heart" aria-hidden="true">♥</span></span>
+  <span class="sp-body"><span class="sp-area">河津</span><span class="sp-name">河津七滝</span><span class="sp-desc">渓谷沿いの遊歩道で、7つの滝をめぐります。</span>
+  <span class="sp-meta"><span>滞在 約60分</span><span>宿から車 約44分</span></span></span>
+</button><button type="button" class="spot rv" data-id="dogashima" data-cats="ride view far" aria-pressed="false">
+  <span class="sp-img"><img class="" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/Tensodo_Sea_Cave_Skylight.jpg/500px-Tensodo_Sea_Cave_Skylight.jpg" alt="" loading="lazy" decoding="async"><span class="sp-heart" aria-hidden="true">♥</span></span>
+  <span class="sp-body"><span class="sp-area">西伊豆</span><span class="sp-name">堂ヶ島 洞くつめぐり</span><span class="sp-desc">遊覧船で青の洞くつ「天窓洞」へ。天井の穴から光が差し込みます。</span>
+  <span class="sp-meta"><span>滞在 約60分</span><span>宿から車 約69分</span><span>9:00〜15:30受付</span></span></span>
+</button><button type="button" class="spot rv" data-id="matsuzaki" data-cats="town far" aria-pressed="false">
+  <span class="sp-img"><img class="" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2a/Namako-kabe_house_%284003011809%29.jpg/500px-Namako-kabe_house_%284003011809%29.jpg" alt="" loading="lazy" decoding="async"><span class="sp-heart" aria-hidden="true">♥</span></span>
+  <span class="sp-body"><span class="sp-area">西伊豆</span><span class="sp-name">松崎のなまこ壁</span><span class="sp-desc">白と黒の格子模様「なまこ壁」の古い町並みを散歩。</span>
+  <span class="sp-meta"><span>滞在 約45分</span><span>宿から車 約62分</span></span></span>
+</button></div>
+    <div class="routebar" id="routebar">
+      <div class="rb-l"><b id="selCount">0</b><span>か所えらび中</span></div>
+      <label class="rb-start">宿を出る時間<select id="startSel"><option>8:30</option><option selected>9:00</option><option>9:30</option><option>10:00</option></select></label>
+      <button type="button" class="rb-clear" id="clearSel">リセット</button>
+      <button type="button" class="rb-go" id="makeRoute">ルートを作る</button>
+    </div>
+    <div class="result" id="result" hidden>
+      <div class="res-head"><p class="kicker">Your route</p><h3 id="resTitle">ふたりのルート</h3><p id="resSum" class="res-sum"></p></div>
+      <ol class="res-list" id="resList"></ol>
+      <p class="res-warn" id="resWarn" hidden></p>
+      <p class="res-extra" id="resExtra" hidden></p>
+      <div class="res-btns"><a class="btn" id="resMap" href="#" target="_blank" rel="noopener">このルートをGoogleマップで開く</a><button type="button" class="choose" id="decideRoute">このルートに決定</button></div>
+      <p class="res-note">移動時間は地図データから計算した目安です（伊豆の山道を考えて少し長めにしています）。営業時間は正月で変わることがあるので、決めたら確認します。</p>
     </div>
     <div class="decided" id="decided"></div>
-    <div class="plans"><article class="plan rv" data-moods="near view" data-no="01" id="plan01">
-  <div class="pimg"><img class="" src="https://upload.wikimedia.org/wikipedia/commons/3/3b/Tmkz01.jpg" alt="水仙と白い灯台の岬へ" loading="lazy" decoding="async"><span class="pno">01</span><span class="stamp"><small>編集部</small>おすすめ</span>
-    <div class="ptitle"><p class="parea">爪木崎・須崎</p><h3>水仙と白い灯台の岬へ</h3></div>
-    <div class="pthumb"><img class="" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/Shimoda_Kap_Tsumeki_08.jpg/330px-Shimoda_Kap_Tsumeki_08.jpg" alt="" loading="lazy" decoding="async"></div>
-  </div>
-  <div class="pbody">
-    <p class="plead">12月20日〜1月31日は「水仙まつり」。岬の斜面いっぱいに約300万本の野水仙が咲き、甘い香りに包まれます。遊歩道は1周約20分。先端には白い爪木埼灯台。</p>
-    <ul class="meta"><li><span>WALK</span>ふつう</li><li><span>FROM HOTEL</span>車で約15分</li><li><span>RAINY DAY</span>△</li></ul>
-    <details><summary>この日の流れ</summary><ol class="flow"><li><b>09:30</b><span>爪木崎へ。駐車場は1日500円</span></li><li><b>09:45</b><span>水仙の遊歩道をひと回り、灯台まで</span></li><li><b>11:30</b><span>下田港の市場の食堂でお昼</span></li><li><b>13:00</b><span>ペリーロードを散歩してカフェ</span></li><li><b>15:00</b><span>宿に戻って温泉</span></li></ol><p class="lunch"><span>LUNCH</span>市場の食堂 金目亭（金目三色丼・姿煮定食。11時〜15時、火曜休み） <span class="tag tag-check">要確認</span></p><a class="maplink" href="https://www.google.com/maps/search/?api=1&query=%E7%88%AA%E6%9C%A8%E5%B4%8E" target="_blank" rel="noopener">MAP</a></details>
-    <button class="choose" data-no="01" data-title="水仙と白い灯台の岬へ">この旅にする</button>
-  </div>
-</article><article class="plan rv" data-moods="near view" data-no="02" id="plan02">
-  <div class="pimg"><img class="" src="https://upload.wikimedia.org/wikipedia/commons/c/ce/Shirahama_Shrine_%E7%99%BD%E6%B5%9C%E7%A5%9E%E7%A4%BE_%E4%B8%8B%E7%94%B0%E5%B8%82.jpg" alt="海の鳥居で、ふたりの初詣" loading="lazy" decoding="async"><span class="pno">02</span><span class="stamp"><small>編集部</small>おすすめ</span>
-    <div class="ptitle"><p class="parea">白浜・田牛</p><h3>海の鳥居で、ふたりの初詣</h3></div>
-    <div class="pthumb"><img class="" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ac/Ryugu-Kutsu_Cape_from_periphery.jpg/330px-Ryugu-Kutsu_Cape_from_periphery.jpg" alt="" loading="lazy" decoding="async"></div>
-  </div>
-  <div class="pbody">
-    <p class="plead">白浜海岸に建つ白濱神社は、2400年以上の歴史をもつ伊豆最古の神社。縁結びや夫婦円満のご利益で知られ、海辺の岩の上には朱色の鳥居。帰りに、天井がぽっかり開いた洞窟「龍宮窟」へ。</p>
-    <ul class="meta"><li><span>WALK</span>ふつう</li><li><span>FROM HOTEL</span>車で約10〜20分</li><li><span>RAINY DAY</span>△</li></ul>
-    <details><summary>この日の流れ</summary><ol class="flow"><li><b>09:30</b><span>白濱神社に初詣</span></li><li><b>10:30</b><span>白浜大浜の白い砂浜を散歩</span></li><li><b>11:30</b><span>下田の街でお昼</span></li><li><b>13:00</b><span>龍宮窟へ。上の遊歩道から見下ろす</span></li><li><b>15:00</b><span>宿に戻って温泉</span></li></ol><p class="lunch"><span>LUNCH</span>下田の街で金目鯛（候補：網元料理 徳造丸 下田店） <span class="tag tag-check">要確認</span></p><a class="maplink" href="https://www.google.com/maps/search/?api=1&query=%E7%99%BD%E6%BF%B1%E7%A5%9E%E7%A4%BE%20%E4%BC%8A%E5%8F%A4%E5%A5%88%E6%AF%94%E5%92%A9%E5%91%BD%E7%A5%9E%E7%A4%BE" target="_blank" rel="noopener">MAP</a></details>
-    <button class="choose" data-no="02" data-title="海の鳥居で、ふたりの初詣">この旅にする</button>
-  </div>
-</article><article class="plan rv" data-moods="near ride" data-no="03" id="plan03">
-  <div class="pimg"><img class="" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/Shimoda_ropeway_entering_gondola_2023_2_27.jpg/960px-Shimoda_ropeway_entering_gondola_2023_2_27.jpg" alt="ロープウェイと港町さんぽ" loading="lazy" decoding="async"><span class="pno">03</span>
-    <div class="ptitle"><p class="parea">寝姿山・下田市街</p><h3>ロープウェイと港町さんぽ</h3></div>
-    <div class="pthumb"><img class="" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/9/95/Old_Street_of_Shimoda_town_-_panoramio.jpg/330px-Old_Street_of_Shimoda_town_-_panoramio.jpg" alt="" loading="lazy" decoding="async"></div>
-  </div>
-  <div class="pbody">
-    <p class="plead">下田駅前から約3分半の空中散歩で寝姿山の山頂へ。下田港と伊豆七島を見渡せて、縁結びの愛染堂も。下りたら、柳と石畳のペリーロードと了仙寺へ。</p>
-    <ul class="meta"><li><span>WALK</span>ふつう</li><li><span>FROM HOTEL</span>車で約10分</li><li><span>RAINY DAY</span>○</li></ul>
-    <details><summary>この日の流れ</summary><ol class="flow"><li><b>09:30</b><span>下田ロープウェイで寝姿山へ</span></li><li><b>11:00</b><span>了仙寺から、ペリーロードを歩く</span></li><li><b>12:00</b><span>金目鯛の「下田バーガー」でお昼</span></li><li><b>13:30</b><span>道の駅 開国下田みなとでおみやげ</span></li><li><b>15:00</b><span>宿に戻って温泉</span></li></ol><p class="lunch"><span>LUNCH</span>Cafe&Hamburger Ra-maru（金目鯛の下田バーガー） <span class="tag tag-check">要確認</span></p><a class="maplink" href="https://www.google.com/maps/search/?api=1&query=%E4%B8%8B%E7%94%B0%E3%83%AD%E3%83%BC%E3%83%97%E3%82%A6%E3%82%A7%E3%82%A4" target="_blank" rel="noopener">MAP</a></details>
-    <button class="choose" data-no="03" data-title="ロープウェイと港町さんぽ">この旅にする</button>
-  </div>
-</article><article class="plan rv" data-moods="near ride rain" data-no="04" id="plan04">
-  <div class="pimg"><img class="" src="https://upload.wikimedia.org/wikipedia/commons/f/f9/Shimoda-Kaichu-Suizokukan.JPG" alt="入り江の水族館でイルカに会う" loading="lazy" decoding="async"><span class="pno">04</span>
-    <div class="ptitle"><p class="parea">下田港</p><h3>入り江の水族館でイルカに会う</h3></div>
-    <div class="pthumb"><img class="" src="https://upload.wikimedia.org/wikipedia/commons/c/c4/Shimoda_view_%E5%B1%95%E6%9C%9B%E5%8F%B0%E3%81%8B%E3%82%89%E3%81%AE%E4%B8%8B%E7%94%B0%E3%81%AE%E7%9C%BA%E3%82%81_%282639974699%29.jpg" alt="" loading="lazy" decoding="async"></div>
-  </div>
-  <div class="pbody">
-    <p class="plead">自然の入り江を使った下田海中水族館。桟橋を渡るとイルカがすぐそばに。イルカとアシカのショーや、エサやりなどのふれあい体験も。展示船の中なら雨でも安心。</p>
-    <ul class="meta"><li><span>WALK</span>少し</li><li><span>FROM HOTEL</span>車で約15分</li><li><span>RAINY DAY</span>○</li></ul>
-    <details><summary>この日の流れ</summary><ol class="flow"><li><b>09:30</b><span>下田海中水族館。冬は9:30ごろ開館</span></li><li><b>11:00</b><span>イルカのショーとエサやり</span></li><li><b>12:30</b><span>道の駅 開国下田みなとでお昼</span></li><li><b>14:00</b><span>港をぶらぶら</span></li><li><b>15:00</b><span>宿に戻って温泉</span></li></ol><p class="lunch"><span>LUNCH</span>道の駅 開国下田みなと（回転寿司・食事処） <span class="tag tag-check">要確認</span></p><a class="maplink" href="https://www.google.com/maps/search/?api=1&query=%E4%B8%8B%E7%94%B0%E6%B5%B7%E4%B8%AD%E6%B0%B4%E6%97%8F%E9%A4%A8" target="_blank" rel="noopener">MAP</a></details>
-    <button class="choose" data-no="04" data-title="入り江の水族館でイルカに会う">この旅にする</button>
-  </div>
-</article><article class="plan rv" data-moods="near ride" data-no="05" id="plan05">
-  <div class="pimg"><img class="" src="https://upload.wikimedia.org/wikipedia/commons/9/9c/Black_ship_%E9%BB%92%E8%88%B9_%282624500259%29.jpg" alt="黒船に乗って港めぐり" loading="lazy" decoding="async"><span class="pno">05</span>
-    <div class="ptitle"><p class="parea">下田港</p><h3>黒船に乗って港めぐり</h3></div>
-    <div class="pthumb"><img class="" src="https://upload.wikimedia.org/wikipedia/commons/c/c4/Shimoda_view_%E5%B1%95%E6%9C%9B%E5%8F%B0%E3%81%8B%E3%82%89%E3%81%AE%E4%B8%8B%E7%94%B0%E3%81%AE%E7%9C%BA%E3%82%81_%282639974699%29.jpg" alt="" loading="lazy" decoding="async"></div>
-  </div>
-  <div class="pbody">
-    <p class="plead">ペリー艦隊の旗艦をかたどった遊覧船「サスケハナ」で下田港をひと回り（約20分）。冬はカモメが集まってきて、船の上からエサやりもできます。降りたら市場の食堂で金目鯛を。</p>
-    <ul class="meta"><li><span>WALK</span>少し</li><li><span>FROM HOTEL</span>車で約10分</li><li><span>RAINY DAY</span>△</li></ul>
-    <details><summary>この日の流れ</summary><ol class="flow"><li><b>10:10</b><span>サスケハナに乗船（9:10〜15:30、1日11便）</span></li><li><b>11:00</b><span>道の駅でカジキの博物館やおみやげ</span></li><li><b>11:30</b><span>金目亭で金目鯛のお昼</span></li><li><b>13:00</b><span>ペリー上陸の地、ペリーロードへ</span></li><li><b>15:00</b><span>宿に戻って温泉</span></li></ol><p class="lunch"><span>LUNCH</span>市場の食堂 金目亭（乗り場のすぐそば） <span class="tag tag-check">要確認</span></p><a class="maplink" href="https://www.google.com/maps/search/?api=1&query=%E4%B8%8B%E7%94%B0%E6%B8%AF%E5%86%85%E3%82%81%E3%81%90%E3%82%8A%20%E9%BB%92%E8%88%B9%E3%82%B5%E3%82%B9%E3%82%B1%E3%83%8F%E3%83%8A" target="_blank" rel="noopener">MAP</a></details>
-    <button class="choose" data-no="05" data-title="黒船に乗って港めぐり">この旅にする</button>
-  </div>
-</article><article class="plan rv" data-moods="view ride far" data-no="06" id="plan06">
-  <div class="pimg"><img class="" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/2/28/Irozaki_20210131-1.jpg/960px-Irozaki_20210131-1.jpg" alt="伊豆の最南端、断崖の岬へ" loading="lazy" decoding="async"><span class="pno">06</span>
-    <div class="ptitle"><p class="parea">南伊豆・石廊崎</p><h3>伊豆の最南端、断崖の岬へ</h3></div>
-    <div class="pthumb"><img class="" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/7/72/Yumigahama_Minamiizu_Shizuoka_Japan.jpg/330px-Yumigahama_Minamiizu_Shizuoka_Japan.jpg" alt="" loading="lazy" decoding="async"></div>
-  </div>
-  <div class="pbody">
-    <p class="plead">伊豆半島のいちばん南。石廊崎オーシャンパークから岬の先へ歩くと、断崖にへばりつくように建つ石室神社と灯台。遊覧船で海から見上げる断崖も迫力満点。お昼は伊勢エビの鍋。</p>
-    <ul class="meta"><li><span>WALK</span>多め</li><li><span>FROM HOTEL</span>車で約40分</li><li><span>RAINY DAY</span>×</li></ul>
-    <details><summary>この日の流れ</summary><ol class="flow"><li><b>09:30</b><span>宿を出て南伊豆へ</span></li><li><b>10:15</b><span>石廊崎オーシャンパークから岬の先へ</span></li><li><b>11:15</b><span>石廊崎岬めぐり遊覧船（約25分）</span></li><li><b>12:15</b><span>郷土割烹 おか田で伊勢エビの「わだつみ鍋」</span></li><li><b>14:00</b><span>弓ヶ浜の砂浜をのんびり</span></li><li><b>15:30</b><span>宿に戻って温泉</span></li></ol><p class="lunch"><span>LUNCH</span>郷土割烹 伊豆の味 おか田（南伊豆町湊） <span class="tag tag-check">要確認</span></p><a class="maplink" href="https://www.google.com/maps/search/?api=1&query=%E7%9F%B3%E5%BB%8A%E5%B4%8E%E3%82%AA%E3%83%BC%E3%82%B7%E3%83%A3%E3%83%B3%E3%83%91%E3%83%BC%E3%82%AF" target="_blank" rel="noopener">MAP</a></details>
-    <button class="choose" data-no="06" data-title="伊豆の最南端、断崖の岬へ">この旅にする</button>
-  </div>
-</article><article class="plan rv" data-moods="view ride far" data-no="07" id="plan07">
-  <div class="pimg"><img class="" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/Tensodo_Sea_Cave_Skylight.jpg/960px-Tensodo_Sea_Cave_Skylight.jpg" alt="西伊豆、青の洞くつ" loading="lazy" decoding="async"><span class="pno">07</span>
-    <div class="ptitle"><p class="parea">西伊豆・堂ヶ島／松崎</p><h3>西伊豆、青の洞くつ</h3></div>
-    <div class="pthumb"><img class="" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2a/Namako-kabe_house_%284003011809%29.jpg/330px-Namako-kabe_house_%284003011809%29.jpg" alt="" loading="lazy" decoding="async"></div>
-  </div>
-  <div class="pbody">
-    <p class="plead">山を越えて西伊豆へ。堂ヶ島の遊覧船で洞くつに入ると、天井にぽっかり開いた穴から光が差し込む「天窓洞」。帰りは白と黒の格子模様「なまこ壁」の町、松崎を散歩。</p>
-    <ul class="meta"><li><span>WALK</span>ふつう</li><li><span>FROM HOTEL</span>車で約1時間</li><li><span>RAINY DAY</span>×</li></ul>
-    <details><summary>この日の流れ</summary><ol class="flow"><li><b>09:00</b><span>宿を出て西伊豆へ</span></li><li><b>10:15</b><span>堂ヶ島 洞くつめぐり遊覧船</span></li><li><b>11:30</b><span>西伊豆の海鮮でお昼</span></li><li><b>13:00</b><span>松崎のなまこ壁の町並み</span></li><li><b>14:30</b><span>山を越えて下田へ</span></li><li><b>15:45</b><span>宿に戻って温泉</span></li></ol><p class="lunch"><span>LUNCH</span>西伊豆・松崎の海鮮のお店（現地で） <span class="tag tag-check">要確認</span></p><a class="maplink" href="https://www.google.com/maps/search/?api=1&query=%E5%A0%82%E3%83%B6%E5%B3%B6%20%E6%B4%9E%E3%81%8F%E3%81%A4%E3%82%81%E3%81%90%E3%82%8A" target="_blank" rel="noopener">MAP</a></details>
-    <button class="choose" data-no="07" data-title="西伊豆、青の洞くつ">この旅にする</button>
-  </div>
-</article><article class="plan rv" data-moods="near rain" data-no="08" id="plan08">
-  <div class="pimg"><img class="" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/6/67/Tsumekizaki_panorama_01.jpg/960px-Tsumekizaki_panorama_01.jpg" alt="なにもしない、という贅沢" loading="lazy" decoding="async"><span class="pno">08</span>
-    <div class="ptitle"><p class="parea">宿と下田の街</p><h3>なにもしない、という贅沢</h3></div>
-    <div class="pthumb"><img class="" src="https://upload.wikimedia.org/wikipedia/commons/7/71/%E4%B8%8B%E7%94%B0%E6%B8%AF_-_panoramio.jpg" alt="" loading="lazy" decoding="async"></div>
-  </div>
-  <div class="pbody">
-    <p class="plead">予定は入れずに、朝風呂から始める一日。海の見える部屋でゴロゴロして、お昼は街のカフェで軽く。午後は貸切風呂、夕方は部屋から港の夕日。2泊するからこそできる過ごし方。</p>
-    <ul class="meta"><li><span>WALK</span>少し</li><li><span>FROM HOTEL</span>宿のまわり</li><li><span>RAINY DAY</span>○</li></ul>
-    <details><summary>この日の流れ</summary><ol class="flow"><li><b>07:00</b><span>朝風呂、ゆっくり朝ごはん</span></li><li><b>10:00</b><span>部屋で港を眺めてのんびり</span></li><li><b>12:00</b><span>ペリーロードのカフェで軽くお昼</span></li><li><b>14:00</b><span>宿に戻って貸切風呂</span></li><li><b>16:50</b><span>部屋から港の夕日</span></li></ol><p class="lunch"><span>LUNCH</span>ペリーロードまわりのカフェ </p><a class="maplink" href="https://www.google.com/maps/search/?api=1&query=%E3%83%9A%E3%83%AA%E3%83%BC%E3%83%AD%E3%83%BC%E3%83%89%20%E4%B8%8B%E7%94%B0" target="_blank" rel="noopener">MAP</a></details>
-    <button class="choose" data-no="08" data-title="なにもしない、という贅沢">この旅にする</button>
-  </div>
-</article></div>
   </div>
 </section>
 
@@ -514,7 +584,7 @@ footer a{color:rgba(255,255,255,.8)}
     <p class="end">See you in<br><span>Shimoda.</span></p>
     <p>Happy New Year 2027 — 港町で、いい一年のはじまりを。</p>
     <p>写真クレジット（Wikimedia Commons）</p>
-    <ul><li><a href="https://commons.wikimedia.org/wiki/File:Shimoda_Port_Shimodau_Shizuoka_pref_Japan02s.jpg" target="_blank" rel="noopener">Shimoda Port Shimodau Shizuoka pref Japan02s.jpg</a> — 663highland / CC BY 2.5</li><li><a href="https://commons.wikimedia.org/wiki/File:%E4%B8%8B%E7%94%B0%E6%B8%AF_-_panoramio.jpg" target="_blank" rel="noopener">下田港 - panoramio.jpg</a> — alonfloc / CC BY 3.0</li><li><a href="https://commons.wikimedia.org/wiki/File:Tmkz01.jpg" target="_blank" rel="noopener">Tmkz01.jpg</a> — Haruyuki Mase / CC BY 3.0</li><li><a href="https://commons.wikimedia.org/wiki/File:Aloe_%5E_narcissus_%5E_Sea_-_panoramio.jpg" target="_blank" rel="noopener">Aloe ^ narcissus ^ Sea - panoramio.jpg</a> — hide.S / CC BY 3.0</li><li><a href="https://commons.wikimedia.org/wiki/File:Shimoda_Kap_Tsumeki_08.jpg" target="_blank" rel="noopener">Shimoda Kap Tsumeki 08.jpg</a> — Zairon / CC BY-SA 4.0</li><li><a href="https://commons.wikimedia.org/wiki/File:Tsumekizaki_panorama_01.jpg" target="_blank" rel="noopener">Tsumekizaki panorama 01.jpg</a> — PurityStandard_forCreativeCommons / CC BY 2.0</li><li><a href="https://commons.wikimedia.org/wiki/File:Shirahama_Shrine_%E7%99%BD%E6%B5%9C%E7%A5%9E%E7%A4%BE_%E4%B8%8B%E7%94%B0%E5%B8%82.jpg" target="_blank" rel="noopener">Shirahama Shrine 白浜神社 下田市.jpg</a> — Hikosaemon / CC BY 2.0</li><li><a href="https://commons.wikimedia.org/wiki/File:Shirahama-kaigan_(Izu).JPG" target="_blank" rel="noopener">Shirahama-kaigan (Izu).JPG</a> — Saigen Jiro / CC0</li><li><a href="https://commons.wikimedia.org/wiki/File:Ryugu-Kutsu_Cape_from_periphery.jpg" target="_blank" rel="noopener">Ryugu-Kutsu Cape from periphery.jpg</a> — Osumi Akari / CC BY-SA 4.0</li><li><a href="https://commons.wikimedia.org/wiki/File:Shimoda_ropeway_entering_gondola_2023_2_27.jpg" target="_blank" rel="noopener">Shimoda ropeway entering gondola 2023 2 27.jpg</a> — Nesnad / CC BY 4.0</li><li><a href="https://commons.wikimedia.org/wiki/File:Old_Street_of_Shimoda_town_-_panoramio.jpg" target="_blank" rel="noopener">Old Street of Shimoda town - panoramio.jpg</a> — Koichi Shibata / CC BY-SA 3.0</li><li><a href="https://commons.wikimedia.org/wiki/File:Shimoda-Kaichu-Suizokukan.JPG" target="_blank" rel="noopener">Shimoda-Kaichu-Suizokukan.JPG</a> — キッコーマソ / Public domain</li><li><a href="https://commons.wikimedia.org/wiki/File:Black_ship_%E9%BB%92%E8%88%B9_(2624500259).jpg" target="_blank" rel="noopener">Black ship 黒船 (2624500259).jpg</a> — Yamaguchi Yoshiaki / CC BY-SA 2.0</li><li><a href="https://commons.wikimedia.org/wiki/File:Shimoda_view_%E5%B1%95%E6%9C%9B%E5%8F%B0%E3%81%8B%E3%82%89%E3%81%AE%E4%B8%8B%E7%94%B0%E3%81%AE%E7%9C%BA%E3%82%81_(2639974699).jpg" target="_blank" rel="noopener">Shimoda view 展望台からの下田の眺め (2639974699).jpg</a> — Yamaguchi Yoshiaki / CC BY-SA 2.0</li><li><a href="https://commons.wikimedia.org/wiki/File:Irozaki_20210131-1.jpg" target="_blank" rel="noopener">Irozaki 20210131-1.jpg</a> — Totti / CC BY-SA 4.0</li><li><a href="https://commons.wikimedia.org/wiki/File:Yumigahama_Minamiizu_Shizuoka_Japan.jpg" target="_blank" rel="noopener">Yumigahama Minamiizu Shizuoka Japan.jpg</a> — ahomin / CC BY-SA 3.0</li><li><a href="https://commons.wikimedia.org/wiki/File:Tensodo_Sea_Cave_Skylight.jpg" target="_blank" rel="noopener">Tensodo Sea Cave Skylight.jpg</a> — Photos of Japan / CC0</li><li><a href="https://commons.wikimedia.org/wiki/File:Namako-kabe_house_(4003011809).jpg" target="_blank" rel="noopener">Namako-kabe house (4003011809).jpg</a> — emi moriya / CC BY-SA 2.0</li><li><a href="https://commons.wikimedia.org/wiki/File:%E9%87%91%E7%9B%AE%E9%AF%9B%E7%85%AE%E4%BB%98%EF%BC%88%E7%9B%B8%E6%B5%9C%E4%BA%AD%E3%83%BB%E5%8D%83%E8%91%89%E7%9C%8C%E9%A4%A8%E5%B1%B1%E5%B8%82%EF%BC%8920250223-P1064497.jpg" target="_blank" rel="noopener">金目鯛煮付（相浜亭・千葉県館山市）20250223-P1064497.jpg</a> — くろふね / CC BY 4.0</li><li><a href="https://commons.wikimedia.org/wiki/File:Santyo-ashiyu.jpg" target="_blank" rel="noopener">Santyo-ashiyu.jpg</a> — Saku-saku-dou-dou / CC BY-SA 4.0</li><li><a href="https://commons.wikimedia.org/wiki/File:Mt._Fuji_from_Suruga_Bay_in_winter.jpg" target="_blank" rel="noopener">Mt. Fuji from Suruga Bay in winter.jpg</a> — Shinichi Morita / CC BY-SA 2.0</li><li><a href="https://commons.wikimedia.org/wiki/File:181124_Shuzenji_Izu_Shizuoka_pref_Japan03s3.jpg" target="_blank" rel="noopener">181124 Shuzenji Izu Shizuoka pref Japan03s3.jpg</a> — 663highland / CC BY-SA 4.0</li><li><a href="https://commons.wikimedia.org/wiki/File:Shuzenji_Onsen_05.jpg" target="_blank" rel="noopener">Shuzenji Onsen 05.jpg</a> — Motokoka / CC BY-SA 4.0</li><li><a href="https://commons.wikimedia.org/wiki/File:Joren_Falls_01.jpg" target="_blank" rel="noopener">Joren Falls 01.jpg</a> — Σ64 / CC BY 3.0</li><li><a href="https://commons.wikimedia.org/wiki/File:Kawazu_loop_bridge.jpg" target="_blank" rel="noopener">Kawazu loop bridge.jpg</a> — TANAKA Juuyoh / CC BY 2.0</li><li><a href="https://commons.wikimedia.org/wiki/File:Port_of_Inatori_ac_(5).jpg" target="_blank" rel="noopener">Port of Inatori ac (5).jpg</a> — Asturio Cantabrio / CC BY-SA 4.0</li><li><a href="https://commons.wikimedia.org/wiki/File:J%C5%8Dgasaki_-Kadowaki_Bridge_01.jpg" target="_blank" rel="noopener">Jōgasaki -Kadowaki Bridge 01.jpg</a> — Takuya ASADA / CC BY 2.0</li><li><a href="https://commons.wikimedia.org/wiki/File:Yugawara_and_Manazuru_20101204.jpg" target="_blank" rel="noopener">Yugawara and Manazuru 20101204.jpg</a> — Batholith / Public domain</li><li><a href="https://commons.wikimedia.org/wiki/File:Mount_%C5%8Cmuro_20130113.jpg" target="_blank" rel="noopener">Mount Ōmuro 20130113.jpg</a> — Batholith / Public domain</li></ul>
+    <ul><li><a href="https://commons.wikimedia.org/wiki/File:Shimoda_Port_Shimodau_Shizuoka_pref_Japan02s.jpg" target="_blank" rel="noopener">Shimoda Port Shimodau Shizuoka pref Japan02s.jpg</a> — 663highland / CC BY 2.5</li><li><a href="https://commons.wikimedia.org/wiki/File:%E4%B8%8B%E7%94%B0%E6%B8%AF_-_panoramio.jpg" target="_blank" rel="noopener">下田港 - panoramio.jpg</a> — alonfloc / CC BY 3.0</li><li><a href="https://commons.wikimedia.org/wiki/File:Tmkz01.jpg" target="_blank" rel="noopener">Tmkz01.jpg</a> — Haruyuki Mase / CC BY 3.0</li><li><a href="https://commons.wikimedia.org/wiki/File:Aloe_%5E_narcissus_%5E_Sea_-_panoramio.jpg" target="_blank" rel="noopener">Aloe ^ narcissus ^ Sea - panoramio.jpg</a> — hide.S / CC BY 3.0</li><li><a href="https://commons.wikimedia.org/wiki/File:Shirahama_Shrine_%E7%99%BD%E6%B5%9C%E7%A5%9E%E7%A4%BE_%E4%B8%8B%E7%94%B0%E5%B8%82.jpg" target="_blank" rel="noopener">Shirahama Shrine 白浜神社 下田市.jpg</a> — Hikosaemon / CC BY 2.0</li><li><a href="https://commons.wikimedia.org/wiki/File:Shirahama-kaigan_(Izu).JPG" target="_blank" rel="noopener">Shirahama-kaigan (Izu).JPG</a> — Saigen Jiro / CC0</li><li><a href="https://commons.wikimedia.org/wiki/File:Ryugu-Kutsu_Cape_from_periphery.jpg" target="_blank" rel="noopener">Ryugu-Kutsu Cape from periphery.jpg</a> — Osumi Akari / CC BY-SA 4.0</li><li><a href="https://commons.wikimedia.org/wiki/File:Shimoda_ropeway_entering_gondola_2023_2_27.jpg" target="_blank" rel="noopener">Shimoda ropeway entering gondola 2023 2 27.jpg</a> — Nesnad / CC BY 4.0</li><li><a href="https://commons.wikimedia.org/wiki/File:Old_Street_of_Shimoda_town_-_panoramio.jpg" target="_blank" rel="noopener">Old Street of Shimoda town - panoramio.jpg</a> — Koichi Shibata / CC BY-SA 3.0</li><li><a href="https://commons.wikimedia.org/wiki/File:Shimoda-Kaichu-Suizokukan.JPG" target="_blank" rel="noopener">Shimoda-Kaichu-Suizokukan.JPG</a> — キッコーマソ / Public domain</li><li><a href="https://commons.wikimedia.org/wiki/File:Black_ship_%E9%BB%92%E8%88%B9_(2624500259).jpg" target="_blank" rel="noopener">Black ship 黒船 (2624500259).jpg</a> — Yamaguchi Yoshiaki / CC BY-SA 2.0</li><li><a href="https://commons.wikimedia.org/wiki/File:Irozaki_20210131-1.jpg" target="_blank" rel="noopener">Irozaki 20210131-1.jpg</a> — Totti / CC BY-SA 4.0</li><li><a href="https://commons.wikimedia.org/wiki/File:Yumigahama_Minamiizu_Shizuoka_Japan.jpg" target="_blank" rel="noopener">Yumigahama Minamiizu Shizuoka Japan.jpg</a> — ahomin / CC BY-SA 3.0</li><li><a href="https://commons.wikimedia.org/wiki/File:Tensodo_Sea_Cave_Skylight.jpg" target="_blank" rel="noopener">Tensodo Sea Cave Skylight.jpg</a> — Photos of Japan / CC0</li><li><a href="https://commons.wikimedia.org/wiki/File:Namako-kabe_house_(4003011809).jpg" target="_blank" rel="noopener">Namako-kabe house (4003011809).jpg</a> — emi moriya / CC BY-SA 2.0</li><li><a href="https://commons.wikimedia.org/wiki/File:%E9%87%91%E7%9B%AE%E9%AF%9B%E7%85%AE%E4%BB%98%EF%BC%88%E7%9B%B8%E6%B5%9C%E4%BA%AD%E3%83%BB%E5%8D%83%E8%91%89%E7%9C%8C%E9%A4%A8%E5%B1%B1%E5%B8%82%EF%BC%8920250223-P1064497.jpg" target="_blank" rel="noopener">金目鯛煮付（相浜亭・千葉県館山市）20250223-P1064497.jpg</a> — くろふね / CC BY 4.0</li><li><a href="https://commons.wikimedia.org/wiki/File:181124_Shuzenji_Izu_Shizuoka_pref_Japan03s3.jpg" target="_blank" rel="noopener">181124 Shuzenji Izu Shizuoka pref Japan03s3.jpg</a> — 663highland / CC BY-SA 4.0</li><li><a href="https://commons.wikimedia.org/wiki/File:Shuzenji_Onsen_05.jpg" target="_blank" rel="noopener">Shuzenji Onsen 05.jpg</a> — Motokoka / CC BY-SA 4.0</li><li><a href="https://commons.wikimedia.org/wiki/File:Joren_Falls_01.jpg" target="_blank" rel="noopener">Joren Falls 01.jpg</a> — Σ64 / CC BY 3.0</li><li><a href="https://commons.wikimedia.org/wiki/File:Kawazu_loop_bridge.jpg" target="_blank" rel="noopener">Kawazu loop bridge.jpg</a> — TANAKA Juuyoh / CC BY 2.0</li><li><a href="https://commons.wikimedia.org/wiki/File:Port_of_Inatori_ac_(5).jpg" target="_blank" rel="noopener">Port of Inatori ac (5).jpg</a> — Asturio Cantabrio / CC BY-SA 4.0</li><li><a href="https://commons.wikimedia.org/wiki/File:J%C5%8Dgasaki_-Kadowaki_Bridge_01.jpg" target="_blank" rel="noopener">Jōgasaki -Kadowaki Bridge 01.jpg</a> — Takuya ASADA / CC BY 2.0</li><li><a href="https://commons.wikimedia.org/wiki/File:Yugawara_and_Manazuru_20101204.jpg" target="_blank" rel="noopener">Yugawara and Manazuru 20101204.jpg</a> — Batholith / Public domain</li><li><a href="https://commons.wikimedia.org/wiki/File:Mount_%C5%8Cmuro_20130113.jpg" target="_blank" rel="noopener">Mount Ōmuro 20130113.jpg</a> — Batholith / Public domain</li><li><a href="https://commons.wikimedia.org/wiki/File:Ebisujima_20121010_a.jpg" target="_blank" rel="noopener">Ebisujima 20121010 a.jpg</a> — Batholith / Public domain</li><li><a href="https://commons.wikimedia.org/wiki/File:Bentenjima_20121010_a.jpg" target="_blank" rel="noopener">Bentenjima 20121010 a.jpg</a> — Batholith / Public domain</li><li><a href="https://commons.wikimedia.org/wiki/File:Michinoeki_Kaikoku_Shimoda_Minato_20190724.jpg" target="_blank" rel="noopener">Michinoeki Kaikoku Shimoda Minato 20190724.jpg</a> — 耕太郎 on Wikitravel / CC BY-SA 3.0</li><li><a href="https://commons.wikimedia.org/wiki/File:Kamadaru_Fall_in_Kawazu_Seven_Falls.jpg" target="_blank" rel="noopener">Kamadaru Fall in Kawazu Seven Falls.jpg</a> — Osumi Akari / CC BY-SA 4.0</li><li><a href="https://commons.wikimedia.org/wiki/File:%E9%87%91%E7%9B%AE%E9%AF%9B%E3%81%AE%E5%A1%A9%E7%84%BC%E3%81%8D%E5%BC%81%E5%BD%93%EF%BC%88%E4%BC%8A%E8%B1%86%E6%80%A5%E4%B8%8B%E7%94%B0%E9%A7%85%EF%BC%89.jpg" target="_blank" rel="noopener">金目鯛の塩焼き弁当（伊豆急下田駅）.jpg</a> — くろふね / CC BY-SA 4.0</li><li><a href="https://commons.wikimedia.org/wiki/File:Irozaki-Cruise-2.jpg" target="_blank" rel="noopener">Irozaki-Cruise-2.jpg</a> — NY066 / CC BY-SA 3.0</li></ul>
   </div>
 </footer>
 
@@ -554,7 +624,7 @@ document.querySelectorAll('#filters button').forEach(b => b.addEventListener('cl
 
 // choose plan
 const sheet = document.getElementById('sheet');
-let pending = null;
+var pending = null;
 function markChosen(no, title){
   document.querySelectorAll('.plan').forEach(p => {
     const on = p.dataset.no === no;
@@ -581,15 +651,15 @@ document.getElementById('ok').addEventListener('click', async () => {
   const ok = document.getElementById('ok');
   ok.disabled = true; ok.textContent = '送信中…';
   try {
-    await fetch(GAS_URL, {method:'POST', mode:'no-cors', body: JSON.stringify({planName: '下田 2日目：PLAN ' + pending.no + ' ' + pending.title})});
+    await fetch(GAS_URL, {method:'POST', mode:'no-cors', body: JSON.stringify({planName: pending.no==='ROUTE' ? '下田 2日目ルート：' + pending.title : '下田 2日目：PLAN ' + pending.no + ' ' + pending.title})});
   } catch(e) {}
   ls.set('shimoda_plan', JSON.stringify(pending));
-  markChosen(pending.no, pending.title);
+  if (pending.no==='ROUTE') { const d=document.getElementById('decided'); d.textContent='二日目のルートが決まりました！ '+pending.title; d.classList.add('show'); document.getElementById('decideRoute').textContent='このルートに決定！'; } else markChosen(pending.no, pending.title);
   document.getElementById('sheetMsg').textContent = '決まり！ 楽しみだね。';
   ok.textContent = '送信しました';
   setTimeout(() => { sheet.classList.remove('open'); document.getElementById('decided').scrollIntoView({behavior:'smooth', block:'center'}); }, 1100);
 });
-(function(){ const s = ls.get('shimoda_plan'); if (s) { try { const p = JSON.parse(s); markChosen(p.no, p.title); } catch(e) {} } })();
+(function(){ const s = ls.get('shimoda_plan'); if (s) { try { const p = JSON.parse(s); if (p.no==='ROUTE') { const d=document.getElementById('decided'); d.textContent='二日目のルートが決まりました！ '+p.title; d.classList.add('show'); } } catch(e) {} } })();
 
 // checklists
 document.querySelectorAll('.chk').forEach(ul => {
@@ -646,6 +716,128 @@ document.querySelectorAll('.chk').forEach(ul => {
   if (!('IntersectionObserver' in window)) { els.forEach(e => e.classList.add('in')); return; }
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {rootMargin:'0px 0px -8% 0px'});
   els.forEach(e => io.observe(e));
+})();
+
+// ===== Day2 route builder =====
+(function(){
+const T = [[0, 13, 12, 16, 23, 19, 10, 13, 14, 9, 7, 47, 44, 31, 32, 69, 62, 44, 9, 11, 27], [13, 0, 16, 24, 30, 26, 19, 20, 23, 17, 14, 54, 51, 38, 39, 76, 69, 51, 17, 19, 34], [12, 16, 0, 23, 28, 24, 17, 19, 20, 16, 13, 52, 48, 36, 37, 73, 67, 49, 16, 17, 32], [16, 24, 23, 0, 29, 27, 19, 20, 23, 17, 16, 53, 49, 37, 39, 74, 68, 50, 17, 19, 33], [23, 30, 27, 29, 0, 8, 19, 16, 19, 20, 21, 32, 28, 19, 20, 76, 70, 52, 19, 19, 16], [19, 26, 24, 25, 8, 0, 16, 13, 16, 16, 18, 37, 33, 21, 23, 73, 67, 49, 16, 15, 17], [10, 19, 16, 19, 19, 16, 0, 9, 12, 9, 9, 43, 40, 27, 28, 65, 59, 40, 8, 8, 23], [12, 20, 17, 20, 17, 13, 9, 0, 8, 10, 10, 41, 38, 25, 26, 65, 59, 41, 9, 8, 21], [14, 23, 20, 23, 19, 16, 12, 8, 0, 12, 13, 43, 39, 28, 28, 67, 61, 43, 12, 10, 24], [9, 17, 14, 17, 19, 16, 8, 9, 12, 0, 8, 44, 40, 28, 29, 66, 59, 41, 3, 8, 24], [7, 14, 13, 16, 21, 18, 9, 11, 13, 9, 0, 46, 42, 30, 31, 67, 61, 43, 8, 10, 25], [47, 54, 52, 53, 32, 37, 43, 41, 43, 44, 46, 0, 13, 26, 28, 78, 69, 76, 44, 43, 25], [44, 51, 48, 49, 28, 33, 40, 38, 39, 41, 42, 13, 0, 23, 30, 80, 70, 73, 40, 40, 22], [31, 38, 36, 37, 19, 21, 27, 25, 28, 28, 30, 26, 23, 0, 14, 68, 59, 60, 28, 27, 9], [32, 39, 37, 39, 20, 23, 28, 26, 28, 29, 31, 28, 30, 14, 0, 59, 50, 61, 29, 28, 10], [69, 76, 73, 74, 76, 73, 65, 65, 67, 66, 67, 78, 80, 68, 59, 0, 14, 71, 65, 63, 64], [62, 69, 67, 68, 70, 67, 59, 59, 61, 59, 61, 69, 70, 59, 50, 14, 0, 64, 59, 57, 54], [44, 51, 49, 50, 52, 49, 40, 41, 43, 41, 43, 76, 73, 60, 61, 71, 64, 0, 41, 39, 56], [9, 17, 14, 17, 19, 16, 8, 9, 11, 3, 8, 44, 40, 28, 28, 65, 59, 41, 0, 8, 23], [11, 19, 16, 19, 19, 15, 8, 8, 10, 9, 9, 43, 40, 27, 28, 63, 57, 39, 8, 0, 23], [27, 34, 31, 33, 16, 17, 23, 21, 23, 24, 25, 25, 22, 9, 10, 64, 54, 56, 23, 23, 0]], SP = [{"id": "benten", "name": "弁天島", "stay": 30, "open": null, "close": null, "lunch": false, "i": 10, "ll": [34.6745, 138.96]}, {"id": "tsume", "name": "爪木崎の水仙と灯台", "stay": 60, "open": 480, "close": 990, "lunch": false, "i": 1, "ll": [34.65871, 138.987]}, {"id": "ebisu", "name": "恵比須島", "stay": 40, "open": null, "close": null, "lunch": false, "i": 2, "ll": [34.6518, 138.96513]}, {"id": "shrine", "name": "白濱神社と白浜大浜", "stay": 50, "open": null, "close": null, "lunch": false, "i": 3, "ll": [34.69377, 138.97301]}, {"id": "ryugu", "name": "龍宮窟", "stay": 30, "open": null, "close": null, "lunch": false, "i": 4, "ll": [34.64224, 138.91526]}, {"id": "ropeway", "name": "下田ロープウェイ（寝姿山）", "stay": 60, "open": 540, "close": 960, "lunch": false, "i": 6, "ll": [34.679, 138.94899]}, {"id": "perry", "name": "ペリーロードと了仙寺", "stay": 60, "open": null, "close": null, "lunch": false, "i": 7, "ll": [34.67218, 138.94165]}, {"id": "aqua", "name": "下田海中水族館", "stay": 120, "open": 570, "close": 930, "lunch": false, "i": 8, "ll": [34.66617, 138.94606]}, {"id": "kurofune", "name": "黒船サスケハナ（港めぐり）", "stay": 40, "open": 550, "close": 910, "lunch": false, "i": 9, "ll": [34.67478, 138.95102]}, {"id": "michinoeki", "name": "道の駅 開国下田みなと", "stay": 40, "open": 540, "close": 990, "lunch": true, "i": 9, "ll": [34.67478, 138.95102]}, {"id": "kinmetei", "name": "市場の食堂 金目亭", "stay": 60, "open": 660, "close": 840, "lunch": true, "i": 18, "ll": [34.67416, 138.94984]}, {"id": "tokuzo", "name": "徳造丸 下田店", "stay": 60, "open": 660, "close": 840, "lunch": true, "i": 19, "ll": [34.68083, 138.94521]}, {"id": "irozaki", "name": "石廊崎と石室神社", "stay": 75, "open": null, "close": null, "lunch": false, "i": 11, "ll": [34.60492, 138.84273]}, {"id": "iroboat", "name": "石廊崎 岬めぐり遊覧船", "stay": 40, "open": 570, "close": 900, "lunch": false, "i": 12, "ll": [34.6085, 138.8475]}, {"id": "okada", "name": "おか田（伊勢エビのわだつみ鍋）", "stay": 60, "open": 660, "close": 840, "lunch": true, "i": 20, "ll": [34.64916, 138.8839]}, {"id": "yumi", "name": "弓ヶ浜", "stay": 30, "open": null, "close": null, "lunch": false, "i": 13, "ll": [34.6328, 138.88876]}, {"id": "nanadaru", "name": "河津七滝", "stay": 60, "open": null, "close": null, "lunch": false, "i": 17, "ll": [34.79466, 138.93526]}, {"id": "dogashima", "name": "堂ヶ島 洞くつめぐり", "stay": 60, "open": 540, "close": 930, "lunch": false, "i": 15, "ll": [34.78271, 138.76609]}, {"id": "matsuzaki", "name": "松崎のなまこ壁", "stay": 45, "open": null, "close": null, "lunch": false, "i": 16, "ll": [34.75012, 138.77781]}], H = 0, HOTEL_LL = [34.67102,138.96536];
+const DEADLINE = 17*60+30, LUNCH_FROM = 11*60, LUNCH_TO = 13*60+30;
+const byId = Object.fromEntries(SP.map(s=>[s.id,s]));
+const sel = new Set();
+const fmt = m => Math.floor(m/60)+':'+String(m%60).padStart(2,'0');
+const cards = document.querySelectorAll('.spot');
+function refresh(){
+  cards.forEach(c=>c.setAttribute('aria-pressed', sel.has(c.dataset.id)?'true':'false'));
+  document.getElementById('selCount').textContent = sel.size;
+  ls.set('shimoda_sel', JSON.stringify([...sel]));
+}
+cards.forEach(c=>c.addEventListener('click',()=>{
+  const id=c.dataset.id;
+  if(sel.has(id)) sel.delete(id); else { if(sel.size>=8){ alertBar('えらべるのは8か所まで。どれかを外してね'); return;} sel.add(id); }
+  refresh();
+}));
+function alertBar(msg){ const w=document.getElementById('resWarn'); document.getElementById('result').hidden=false; w.hidden=false; w.textContent=msg; document.getElementById('resList').innerHTML=''; document.getElementById('resSum').textContent=''; }
+document.querySelectorAll('#filters button').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('#filters button').forEach(x=>x.classList.remove('on')); b.classList.add('on');
+  const f=b.dataset.f; cards.forEach(c=>c.classList.toggle('dim', f!=='all' && !c.dataset.cats.split(' ').includes(f)));
+}));
+document.querySelectorAll('.preset').forEach(b=>b.addEventListener('click',()=>{ sel.clear(); b.dataset.ids.split(',').forEach(i=>sel.add(i)); refresh(); build(); }));
+document.getElementById('clearSel').addEventListener('click',()=>{ sel.clear(); refresh(); document.getElementById('result').hidden=true; });
+
+function simulate(order, start){
+  // order: array of spot objects or {lunchBreak:true}
+  let t=start, loc=H, drive=0, pen=0, steps=[], lunchDone=false;
+  for(const it of order){
+    if(it.lunchBreak){
+      let st=Math.max(t, LUNCH_FROM+30); // generic lunch near current place
+      if(st>LUNCH_TO) pen+=(st-LUNCH_TO)*3;
+      steps.push({type:'lunch', start:st, end:st+60, wait:st-t}); t=st+60; continue;
+    }
+    const d=T[loc][it.i]; drive+=d; let arr=t+d, st=arr;
+    if(it.open!=null && st<it.open) st=it.open;
+    if(it.lunch && st<LUNCH_FROM) st=LUNCH_FROM;
+    if(it.close!=null && st>it.close) pen+=1000+(st-it.close)*10;
+    if(it.lunch && st>LUNCH_TO) pen+=(st-LUNCH_TO)*3;
+    steps.push({type:'spot', s:it, drive:d, arr, start:st, end:st+it.stay, wait:st-arr});
+    t=st+it.stay; loc=it.i;
+  }
+  const back=t+T[loc][H]; drive+=T[loc][H];
+  if(back>DEADLINE) pen+=(back-DEADLINE)*5;
+  const waitSum=steps.reduce((a,x)=>a+(x.wait||0),0);
+  return {steps, back, drive, pen, lastDrive:T[loc][H], cost: back + drive*0.3 + waitSum*0.2 + pen};
+}
+function* perms(a, n=a.length){ if(n<=1){ yield a.slice(); return; } for(let i=0;i<n;i++){ yield* perms(a,n-1); const j = n%2 ? 0 : i; [a[n-1],a[j]]=[a[j],a[n-1]]; } }
+function best(items, start){
+  let b=null;
+  for(const p of perms(items.slice())){ const r=simulate(p,start); if(!b||r.cost<b.cost){ b=r; b.order=p; } }
+  return b;
+}
+function build(){
+  const ids=[...sel];
+  if(!ids.length){ alertBar('まずは行きたい場所に♥を付けてね'); return; }
+  const start=(()=>{const [h,m]=document.getElementById('startSel').value.split(':');return +h*60+ +m})();
+  const items=ids.map(i=>byId[i]);
+  const lunchSpots=items.filter(s=>s.lunch && s.id!=='michinoeki');
+  const hasLunch = lunchSpots.length>0 || items.some(s=>s.id==='michinoeki');
+  const list = hasLunch ? items.map(s=> (s.id==='michinoeki' && lunchSpots.length) ? Object.assign({},s,{lunch:false}) : s) : items.concat([{lunchBreak:true}]);
+  const r=best(list,start);
+  r.suggest=null;
+  if(r.back>DEADLINE || r.pen>=1000){
+    let bestDrop=null;
+    for(const it of list){ if(it.lunchBreak) continue; const rest=list.filter(x=>x!==it); const rr=best(rest,start); if(!bestDrop || rr.cost<bestDrop.r.cost) bestDrop={name:it.name, r:rr}; }
+    if(bestDrop) r.suggest=bestDrop;
+  }
+  render(r,start,hasLunch,lunchSpots.length>1);
+}
+document.getElementById('makeRoute').addEventListener('click',build);
+document.getElementById('startSel').addEventListener('change',()=>{ if(!document.getElementById('result').hidden && sel.size) build(); });
+
+let lastSummary='';
+function render(r,start,hasLunch,multiLunch){
+  const L=document.getElementById('resList'); let h='';
+  h+=`<li class="stopi home"><span class="rt">${fmt(start)}</span><span class="rn">宿を出発<span class="rs">ホテル山田屋</span></span></li>`;
+  const names=[]; const coords=[];
+  for(const st of r.steps){
+    if(st.type==='lunch'){
+      h+=`<li class="stopi lunchi"><span class="rt">${fmt(st.start)}</span><span class="rn">このあたりでお昼<span class="rs">約60分 ・ お店はその場で</span></span></li>`;
+      names.push('お昼'); continue;
+    }
+    h+=`<li class="drive"><span></span><span>${st.drive===0?'🚶 歩いてすぐ':(st.drive<=3?'🚶 すぐそば（車でも約3分）':'🚗 車で約'+st.drive+'分')}${st.wait>=10?`（${fmt(st.arr)}着・${st.s.lunch?'お昼まで':'開くまで'}${st.wait}分ゆっくり）`:''}</span></li>`;
+    const cls = st.s.lunch ? 'stopi lunchi' : 'stopi';
+    h+=`<li class="${cls}"><span class="rt">${fmt(st.start)}</span><span class="rn">${st.s.name}<span class="rs">${st.s.lunch?'お昼 ・ ':''}約${st.s.stay}分 ・ 〜${fmt(st.end)}</span></span></li>`;
+    names.push(st.s.name); coords.push(st.s.ll.join(','));
+  }
+  h+=`<li class="drive"><span></span><span>🚗 車で約${r.lastDrive}分</span></li>`;
+  h+=`<li class="stopi home"><span class="rt">${fmt(r.back)}</span><span class="rn">宿に到着<span class="rs">温泉に入って、18:00ごろ夕食</span></span></li>`;
+  L.innerHTML=h;
+  const spare=DEADLINE-r.back;
+  document.getElementById('resTitle').textContent = names.filter(n=>n!=='お昼').length + 'か所をめぐるルート';
+  document.getElementById('resSum').innerHTML = `車の移動 合計 約${r.drive}分 ・ 宿に戻るのは <b>${fmt(r.back)}</b>` + (spare>=0?` <span class="res-ok">（夕食まで余裕あり）</span>`:'');
+  const w=document.getElementById('resWarn'); const warns=[];
+  if(spare<0) warns.push(`このままだと宿に戻るのが${fmt(r.back)}で、夕食に間に合わないかもしれません。`);
+  if(r.suggest) warns.push(`→ 「${r.suggest.name}」を外すと、${fmt(r.suggest.r.back)}に宿へ戻れます。`);
+  if(r.pen>=1000) warns.push('受付時間に間に合わない場所があります（遊覧船・ロープウェイなどは夕方前に終わります）。どこか外すと解決します。');
+  if(multiLunch) warns.push('お昼のお店が2つ入っています。どちらか1つにすると、時間に余裕が出ます。');
+  if(!hasLunch) warns.push('お昼のお店をえらんでいないので、途中に「このあたりでお昼」を入れています。グルメからえらぶと、そのお店で組みます。');
+  w.hidden=!warns.length; w.innerHTML=warns.join('<br>');
+  const ex=document.getElementById('resExtra'); if(ex){ ex.hidden = !(spare>=90 && r.pen<1000); ex.textContent = `夕方まで、あと約${Math.floor(spare/60)}時間${spare%60>=30?'半':''}あります。もう1〜2か所♥を足してもOK、宿でのんびりしてもOK。`; }
+  const url='https://www.google.com/maps/dir/?api=1&travelmode=driving&origin='+HOTEL_LL.join(',')+'&destination='+HOTEL_LL.join(',')+(coords.length?'&waypoints='+encodeURIComponent(coords.join('|')):'');
+  document.getElementById('resMap').href=url;
+  lastSummary = fmt(start)+'宿 → '+r.steps.map(st=>st.type==='lunch'?'お昼':st.s.name+'('+fmt(st.start)+')').join(' → ')+' → '+fmt(r.back)+'宿';
+  const res=document.getElementById('result'); res.hidden=false;
+  document.getElementById('decideRoute').textContent='このルートに決定';
+  res.scrollIntoView({behavior:'smooth',block:'start'});
+}
+document.getElementById('decideRoute').addEventListener('click',()=>{
+  pending={no:'ROUTE', title:lastSummary};
+  document.getElementById('sheetNo').textContent='DAY 2 ROUTE';
+  document.getElementById('sheetTitle').textContent='このルートで決定する？';
+  document.getElementById('sheetMsg').textContent=lastSummary;
+  document.getElementById('ok').disabled=false; document.getElementById('ok').textContent='これに決める';
+  sheet.classList.add('open');
+});
+try{ const s=JSON.parse(ls.get('shimoda_sel')||'[]'); s.forEach(i=>{ if(byId[i]) sel.add(i); }); }catch(e){}
+refresh();
 })();
 </script>
 </body>
